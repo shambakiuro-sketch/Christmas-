@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Merry Christmas from Ramadan</title>
+<meta name="claude:search" content="A fun Christmas greeting from Ramadan. Visitors open a gift box and read a letter and wishes, with confetti on a bright purple and orange design.">
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1D1233; --paper:#FFF8EC; --grape:#5B2EFF; --pink:#FF3D81;
+  --tangerine:#FF6B2C; --sun:#FFD23F; --mint:#2EE6A6;
+  --display:'Bagel Fat One','Arial Rounded MT Bold',system-ui,sans-serif;
+  --body:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.65;
+  padding-bottom:env(safe-area-inset-bottom,0px);overflow-x:hidden}
+canvas#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;background:var(--grape);color:#fff;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:calc(env(safe-area-inset-top,0px) + 32px) 22px 90px;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(0);opacity:.95}
+.b1{width:260px;height:260px;background:var(--pink);top:-90px;left:-80px}
+.b2{width:200px;height:200px;background:var(--tangerine);bottom:60px;right:-70px}
+.b3{width:120px;height:120px;background:var(--sun);top:22%;right:8%}
+.b4{width:70px;height:70px;background:var(--mint);bottom:28%;left:7%}
+.hero>*:not(.blob){position:relative;z-index:2}
+.small{font-weight:800;font-size:1.05rem;letter-spacing:.02em;margin-bottom:6px}
+h1{font-family:var(--display);font-weight:400;line-height:.95;font-size:clamp(3rem,15vw,6.2rem)}
+h1 .line2{display:block;font-size:clamp(2.2rem,11vw,4.6rem);margin-top:4px}
+.name{display:flex;flex-wrap:wrap;justify-content:center;gap:0 2px;margin-top:8px;
+  font-family:var(--display);font-size:clamp(3.6rem,20vw,8rem);line-height:1}
+.name span{display:inline-block;animation:drop .8s cubic-bezier(.3,1.6,.5,1) both;
+  text-shadow:0 5px 0 rgba(29,18,51,.35)}
+@keyframes drop{from{transform:translateY(-120vh) rotate(-40deg);opacity:0}
+  to{transform:none;opacity:1}}
+.age{margin-top:14px;display:inline-block;background:var(--sun);color:var(--ink);
+  font-family:var(--display);font-size:1.5rem;padding:6px 20px;border-radius:999px;
+  transform:rotate(-4deg);box-shadow:0 5px 0 var(--ink)}
+
+/* CAKE */
+.cake{width:min(230px,60vw);margin:34px auto 6px;display:block;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;overflow:visible}
+.flame{transform-origin:50% 100%;transform-box:fill-box;animation:flick .5s ease-in-out infinite alternate}
+.flame:nth-of-type(2){animation-delay:.15s}.flame:nth-of-type(3){animation-delay:.3s}
+@keyframes flick{from{transform:scale(1) rotate(-3deg)}to{transform:scale(1.12,1.2) rotate(3deg)}}
+.out .flame{animation:none;transform:scale(0);opacity:0;transition:transform .4s,opacity .4s}
+.smoke{opacity:0;transition:opacity .3s}
+.out .smoke{opacity:.7;animation:rise 1.6s ease-out forwards}
+@keyframes rise{to{transform:translateY(-26px);opacity:0}}
+.btn{font-family:var(--body);font-weight:800;font-size:1.05rem;border:3px solid var(--ink);
+  background:var(--sun);color:var(--ink);padding:13px 26px;border-radius:999px;
+  box-shadow:0 5px 0 var(--ink);cursor:pointer;min-height:48px;
+  transition:transform .1s,box-shadow .1s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.btn:focus-visible{outline:4px solid #fff;outline-offset:3px}
+.btn.pink{background:var(--pink);color:#fff}
+
+/* wavy edge */
+.wave{position:absolute;left:0;right:0;bottom:-1px;height:60px;z-index:3}
+
+/* MESSAGE */
+.wrap{max-width:640px;margin:0 auto;padding:56px 22px}
+.letter{background:#fff;border:3px solid var(--ink);border-radius:28px 28px 28px 6px;
+  padding:30px 24px 28px;box-shadow:8px 8px 0 var(--pink);position:relative}
+.letter h2{font-family:var(--display);font-weight:400;font-size:2rem;line-height:1.1;
+  color:var(--grape);margin-bottom:14px}
+.letter p{font-size:1.08rem;margin-bottom:14px;max-width:60ch}
+.letter .sign{font-family:var(--display);font-size:1.5rem;color:var(--tangerine);margin-top:20px}
+.stamp{position:absolute;top:-22px;right:18px;width:54px;height:54px;border-radius:50%;
+  background:var(--mint);border:3px solid var(--ink);display:grid;place-items:center;
+  font-size:1.6rem;transform:rotate(12deg)}
+
+/* WISHES */
+.wishes{background:var(--tangerine);padding:56px 22px;color:var(--ink)}
+.wishes h2{font-family:var(--display);font-weight:400;font-size:2rem;text-align:center;margin-bottom:24px;color:#fff;
+  text-shadow:0 3px 0 var(--ink)}
+.wish-list{max-width:640px;margin:0 auto;display:grid;gap:14px}
+.wish{border:3px solid var(--ink);border-radius:20px;padding:16px 18px;font-weight:800;font-size:1.08rem;
+  background:var(--paper);box-shadow:0 5px 0 var(--ink)}
+.wish:nth-child(1){transform:rotate(-1.2deg);background:var(--sun)}
+.wish:nth-child(2){transform:rotate(1deg);background:var(--mint)}
+.wish:nth-child(3){transform:rotate(-.8deg);background:#fff}
+.wish:nth-child(4){transform:rotate(1.2deg);background:var(--paper)}
+
+/* SHARE */
+.share{text-align:center;padding:56px 22px 70px;background:var(--ink);color:#fff}
+.share h2{font-family:var(--display);font-weight:400;font-size:1.8rem;margin-bottom:8px}
+.share p{max-width:34ch;margin:0 auto 22px;opacity:.85}
+#qr{display:inline-block;background:#fff;padding:14px;border-radius:20px;border:4px solid var(--sun);
+  min-width:120px;min-height:120px}
+#qr{max-width:100%}#qr img,#qr canvas{display:block;max-width:100%;height:auto}
+.share .btn{display:block;margin:24px auto 0}
+.foot{margin-top:34px;font-size:.9rem;opacity:.6}
+
+@media (prefers-reduced-motion:reduce){
+  .name span{animation:none}.flame{animation:none}html{scroll-behavior:auto}
+}
+</style><style>#gift{font-size:8rem;line-height:1.3;background:none;border:0;cursor:pointer;margin-top:18px;animation:hop 1.3s infinite}@keyframes hop{70%{transform:translateY(-20px) rotate(-9deg)}85%{transform:rotate(9deg)}}
+.field{width:100%;max-width:300px;margin:14px auto;display:block;padding:12px;font:800 1.05rem Nunito,sans-serif;text-align:center;border:3px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink)}
+@media(prefers-reduced-motion:reduce){#gift{animation:none}}</style></head>
+<body>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<header class="hero">
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
+<p class="small">A surprise just for you!</p>
+<h1>Merry<span class="line2">Christmas</span></h1>
+<button id="gift" aria-label="Tap Santa">🎅</button>
+<p class="small" id="hint">Tap Santa!</p>
+<svg class="wave" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 5Q12 0 25 5T50 5T75 5T100 5V10H0Z" fill="#FFF8EC"/></svg>
+</header>
+<main class="wrap"><article class="letter"><div class="stamp">🔔</div>
+<h2>A little note for you</h2>
+<p>Another Christmas is here, and I couldn’t let it pass without sending some joy your way.</p>
+<p>May your home be full of laughter, your plate full of jollof and chicken, and your heart full of peace. Thank you for being part of my life.</p>
+<p>“Glory to God in the highest, and on earth peace, good will toward men.” (Luke 2:14, KJV)</p>
+<p class="sign">With love, Ramadan</p></article></main>
+<section class="wishes"><h2>My wishes for you</h2><div class="wish-list">
+<div class="wish">🦌 May you laugh till your sides hurt</div>
+<div class="wish">🎁 May your pocket be heavy in the new year</div>
+<div class="wish">⭐ May your biggest prayer be answered</div>
+<div class="wish">🔔 May every door you knock on open</div></div></section>
+<section class="share"><h2>Enjoy your Christmas!</h2><button class="btn" id="more">More Christmas magic! ✨</button></section>
+<script>
+const $=id=>document.getElementById(id),cv=$('confetti'),x=cv.getContext('2d');let bits=[],run=false;
+function party(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;cv.width=innerWidth;cv.height=innerHeight;for(let i=0;i<50;i++)bits.push({x:Math.random()*cv.width,y:-Math.random()*cv.height*.6,v:2+Math.random()*4,d:Math.random()*2-1,c:['🎅','🎁','🔔','⭐','❄️','🍭','🦌'][i%7]});if(!run){run=true;draw()}}
+function draw(){x.clearRect(0,0,cv.width,cv.height);bits=bits.filter(b=>b.y<cv.height);bits.forEach(b=>{b.y+=b.v;b.x+=b.d;x.font='24px serif';x.fillText(b.c,b.x,b.y)});if(bits.length)requestAnimationFrame(draw);else run=false}
+$('gift').onclick=()=>{$('gift').textContent='🎁';$('hint').textContent='You’re a gift to me!';party()};
+$('more').onclick=party;
+setInterval(()=>{if(!document.hidden)party()},5000);
+party();
+</script>
+</body>
+</html>

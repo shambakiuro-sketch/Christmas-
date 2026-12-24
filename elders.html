@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Christmas Blessing from Ramadan</title>
+<meta name="claude:search" content="An elegant Christmas greeting from Ramadan to elders. Visitors ring a golden bell, read a heartfelt letter and tap a card for wishes, in forest green, brass and ivory with falling gold sparks.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--forest:#0F2A24;--deep:#0A1E19;--brass:#C8A25A;--light:#E6CC91;--ivory:#F6F0E2;--ink:#1B2A26;--wine:#6E1F2B;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px);background:var(--deep)}
+*{box-sizing:border-box;margin:0}
+body{font:400 17px/1.75 Karla,system-ui,sans-serif;background:var(--ivory);color:var(--ink);text-align:center;overflow-x:hidden}
+h1,h2,.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.1}
+h1{font-size:clamp(3rem,15vw,5rem)}h1 em{display:block;color:var(--light)}
+h2{font-size:2.1rem;margin-bottom:18px}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:grid;place-content:center;padding:calc(env(safe-area-inset-top,0px) + 40px) 34px 50px;background:radial-gradient(120% 80% at 50% 0,#17423a,var(--forest) 55%,var(--deep));color:var(--ivory)}
+.hero::before{content:"";position:absolute;inset:calc(env(safe-area-inset-top,0px) + 16px) 16px 16px;border:1px solid var(--brass);outline:1px solid #c8a25a59;outline-offset:-8px;pointer-events:none}
+#bell{font-size:6rem;background:none;border:0;cursor:pointer;margin:18px auto 0;transform-origin:50% 0}
+#bell.ring{animation:ring 1.2s ease}
+@keyframes ring{20%{transform:rotate(24deg)}40%{transform:rotate(-20deg)}60%{transform:rotate(14deg)}80%{transform:rotate(-8deg)}}
+section{padding:56px 28px}section>*{max-width:34rem;margin-inline:auto}
+section p+p{margin-top:16px}
+.sign{font-size:1.8rem;font-style:italic;color:var(--wine)}
+.dark{background:var(--forest);color:var(--ivory)}
+#card{display:block;width:100%;min-height:180px;padding:26px;border:1px solid var(--brass);outline:1px solid #c8a25a59;outline-offset:6px;background:none;color:inherit;font:italic 500 1.8rem/1.3 "Cormorant Garamond",Georgia,serif;cursor:pointer}
+#card.flip{animation:flip .6s}@keyframes flip{50%{transform:rotateX(90deg)}}
+button:focus-visible{outline:2px solid var(--brass);outline-offset:8px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<canvas id="sparks" aria-hidden="true"></canvas>
+<header class="hero">
+<p class="serif" style="font-size:1.35rem;color:var(--light)"><i>With warm regards this season</i></p>
+<h1>Merry<em>Christmas</em></h1>
+<button id="bell" aria-label="Ring the bell">🔔</button>
+<p>Ring the bell</p>
+</header>
+<section>
+<h2>A Christmas blessing</h2>
+<p>As the year draws to a close, I humbly send my greetings and my thanks to you. Your guidance, kindness and example mean a great deal to me.</p>
+<p>May this Christmas bring calm to your home and warmth to your table. May you be blessed with long life, good health and the joy of seeing your efforts bear fruit.</p>
+<p class="serif sign">With deep respect,<br>Ramadan</p>
+</section>
+<section class="dark">
+<h2>Wishes for you</h2>
+<button id="card" aria-live="polite">Tap to open a wish</button>
+</section>
+<section>
+<p class="serif" style="font-size:1.6rem">“Glory to God in the highest, and on earth peace, good will toward men.”</p>
+<p>Luke 2:14 (KJV)</p>
+</section>
+<script>
+const $=id=>document.getElementById(id),cv=$('sparks'),x=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;let bits=[],run=false;
+function pour(){if(still||document.hidden)return;cv.width=innerWidth;cv.height=innerHeight;const e=['✨','⭐','❄️','🔔','🎁'];for(let i=0;i<30;i++)bits.push({x:Math.random()*cv.width,y:-Math.random()*cv.height*.5,v:1.5+Math.random()*2.5,c:e[i%5]});if(!run){run=true;draw()}}
+function draw(){x.clearRect(0,0,cv.width,cv.height);bits=bits.filter(b=>b.y<cv.height);x.font='18px serif';bits.forEach(b=>{b.y+=b.v;x.fillText(b.c,b.x,b.y)});if(bits.length)requestAnimationFrame(draw);else run=false}
+$('bell').onclick=e=>{const b=e.currentTarget;b.classList.remove('ring');void b.offsetWidth;b.classList.add('ring');pour()};
+const w=['Good health for you and yours.','Peace that stays long after the season.','Open doors and favour in the new year.','Joy around your table.'];let n=0;
+$('card').onclick=e=>{const c=e.currentTarget;c.classList.remove('flip');void c.offsetWidth;c.classList.add('flip');c.textContent=w[n++%w.length]};
+pour();setInterval(pour,5000);
+</script>
+</body>
+</html>
